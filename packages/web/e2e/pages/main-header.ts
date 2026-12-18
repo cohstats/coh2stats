@@ -56,7 +56,7 @@ export class MainHeader extends BasePage {
   }
 
   async search(query: string) {
-    await this.searchBox.fill(query);
+    await (await this.whenHydrated(this.searchBox)).fill(query);
     await this.searchBox.press("Enter");
     await expect(this.page).toHaveURL(/\/search\?q=/);
   }
@@ -71,7 +71,7 @@ export class MainHeader extends BasePage {
   }
 
   async toggleTheme() {
-    await this.themeToggle.click();
+    await (await this.whenHydrated(this.themeToggle)).click();
   }
 
   async expectLoaded() {

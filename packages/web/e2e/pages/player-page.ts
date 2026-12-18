@@ -27,7 +27,8 @@ export class PlayerPage extends BasePage {
   }
 
   async openTab(tab: PlayerTab) {
-    await this.tabs.getByRole("tab", { name: playerTabs[tab], exact: true }).click();
+    const tabButton = this.tabs.getByRole("tab", { name: playerTabs[tab], exact: true });
+    await (await this.whenHydrated(tabButton)).click();
     await expect(this.page).toHaveURL(new RegExp(`[?&]view=${tab}(&|$)`));
   }
 
@@ -43,7 +44,8 @@ export class PlayerPage extends BasePage {
   /** Expands the first match row in the selected tab and returns its "full details page" link. */
   async expandFirstMatch(): Promise<Locator> {
     await this.expectTabRows();
-    await this.tabRows.first().getByRole("button", { name: "Expand row" }).click();
+    const expandButton = this.tabRows.first().getByRole("button", { name: "Expand row" });
+    await (await this.whenHydrated(expandButton)).click();
     const link = this.activeTabPanel.getByTestId("expanded-match-details-link").first();
     await expect(link).toBeVisible();
     return link;

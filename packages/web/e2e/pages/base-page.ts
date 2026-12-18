@@ -31,6 +31,25 @@ export abstract class BasePage {
     await expect(this.dataRows(scope).first()).toBeVisible();
   }
 
+  /**
+   * Waits until React has hydrated the element and returns it. Server-rendered buttons, tabs,
+   * selects and inputs are visible before their handlers are attached, so an early click or
+   * key press is silently lost. React marks every hydrated DOM node with a `__reactProps$` key.
+   * Plain links don't need this: the browser follows them without React.
+   */
+  protected async whenHydrated(locator: Locator): Promise<Locator> {
+    await expect
+      .poll(
+        () =>
+          locator.evaluate((element) =>
+            Object.keys(element).some((key) => key.startsWith("__reactProps$")),
+          ),
+        { message: "element was never hydrated by React", timeout: 30_000 },
+      )
+      .toBe(true);
+    return locator;
+  }
+
   /** Charts (nivo SVGs, `role="img"`) rendered inside the given chart cards. */
   protected async expectChartsRendered(cards: Locator): Promise<void> {
     await expect(cards.first()).toBeVisible();
@@ -42,7 +61,7 @@ export abstract class BasePage {
    * value the URL uses) because antd renders the dropdown in a portal outside the select.
    */
   protected async selectOption(select: Locator, optionTestId: string, value: string) {
-    await select.click();
+    await (await this.whenHydrated(select)).click();
     const option = this.page
       .getByTestId(optionTestId)
       .and(this.page.locator(`[data-value="${value}"]`));

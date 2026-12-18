@@ -23,7 +23,7 @@ export class BulletinsPage extends BasePage {
   }
 
   async search(name: string) {
-    await this.searchBox.fill(name);
+    await (await this.whenHydrated(this.searchBox)).fill(name);
     await expect(this.page).toHaveURL(/[?&]search=/);
   }
 

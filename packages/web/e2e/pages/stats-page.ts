@@ -66,12 +66,18 @@ export class StatsPage extends BasePage {
 
   /** antd radio buttons hide the native input, so click the (static) button label. */
   async selectLeaderboardType(type: StatsType) {
-    await this.leaderboardTypeRadio.getByText(statsTypeLabels[type], { exact: true }).click();
+    const typeButton = this.leaderboardTypeRadio.getByText(statsTypeLabels[type], {
+      exact: true,
+    });
+    await (await this.whenHydrated(typeButton)).click();
     await expect(this.page).toHaveURL(new RegExp(`[?&]type=${type}(&|$)`));
   }
 
   async selectFaction(faction: StatsFaction) {
-    await this.factionRadio.getByText(statsFactionLabels[faction], { exact: true }).click();
+    const factionButton = this.factionRadio.getByText(statsFactionLabels[faction], {
+      exact: true,
+    });
+    await (await this.whenHydrated(factionButton)).click();
     await expect(this.page).toHaveURL(new RegExp(`[?&]race=${faction}(&|$)`));
   }
 

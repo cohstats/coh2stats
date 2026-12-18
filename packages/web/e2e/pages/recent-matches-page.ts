@@ -16,7 +16,10 @@ export class RecentMatchesPage extends BasePage {
   /** Expands the first match row and returns its "full details page" link. */
   async expandFirstMatch(): Promise<Locator> {
     await this.expectTableRows(this.table);
-    await this.dataRows(this.table).first().getByRole("button", { name: "Expand row" }).click();
+    const expandButton = this.dataRows(this.table)
+      .first()
+      .getByRole("button", { name: "Expand row" });
+    await (await this.whenHydrated(expandButton)).click();
     const link = this.table.getByTestId("expanded-match-details-link").first();
     await expect(link).toBeVisible();
     return link;

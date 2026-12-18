@@ -18,7 +18,7 @@ export class SearchPage extends BasePage {
   }
 
   async search(query: string) {
-    await this.searchBox.fill(query);
+    await (await this.whenHydrated(this.searchBox)).fill(query);
     await this.searchBox.press("Enter");
     await expect(this.page).toHaveURL(/\/search\?q=/);
   }

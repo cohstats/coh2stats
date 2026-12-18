@@ -36,7 +36,10 @@ export class MapStatsPage extends BasePage {
 
   /** antd radio buttons hide the native input, so click the (static) button label. */
   async selectLeaderboardType(type: MapStatsType) {
-    await this.leaderboardTypeRadio.getByText(mapStatsTypeLabels[type], { exact: true }).click();
+    const typeButton = this.leaderboardTypeRadio.getByText(mapStatsTypeLabels[type], {
+      exact: true,
+    });
+    await (await this.whenHydrated(typeButton)).click();
     await expect(this.page).toHaveURL(new RegExp(`[?&]type=${type}(&|$)`));
   }
 
@@ -46,7 +49,7 @@ export class MapStatsPage extends BasePage {
    */
   async selectAnotherMap(): Promise<string> {
     const current = new URL(this.page.url()).searchParams.get("map");
-    await this.mapSelect.click();
+    await (await this.whenHydrated(this.mapSelect)).click();
     const option = this.page
       .getByTestId("map-stats-map-option")
       .and(this.page.locator(current ? `:not([data-value="${current}"])` : "*"))
