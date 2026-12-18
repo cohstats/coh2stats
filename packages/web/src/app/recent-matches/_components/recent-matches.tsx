@@ -27,6 +27,21 @@ type ColumnsType<T> = TableColumnsType<T>;
 
 const { Title } = Typography;
 
+/**
+ * Relative time ("x minutes ago") differs between the cached server render and the browser.
+ * Keep the server text during hydration (no warning), then re-render once so it shows the
+ * browser's current relative time instead of the cached age.
+ */
+const MatchTime: React.FC<{ completiontime: number }> = ({ completiontime }) => {
+  const [text, setText] = useState(() => formatMatchTime(completiontime));
+
+  useEffect(() => {
+    setText(formatMatchTime(completiontime));
+  }, [completiontime]);
+
+  return <span suppressHydrationWarning>{text}</span>;
+};
+
 interface RecentMatchesProps {
   initialMatchRecords: Array<Record<string, any>>;
   totalMatches: string;
@@ -53,8 +68,7 @@ const RecentMatches: React.FC<RecentMatchesProps> = ({ initialMatchRecords, tota
       key: "id",
       align: "center" as const,
       render: (_text: any, record: any) => {
-        // Relative time ("x minutes ago") differs between the ISR render and the browser
-        return <span suppressHydrationWarning>{formatMatchTime(record.completiontime)}</span>;
+        return <MatchTime completiontime={record.completiontime} />;
       },
     },
     {
