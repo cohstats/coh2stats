@@ -175,7 +175,7 @@ function BulletinListContent() {
               }
             />
           </div>
-          <div style={{ textAlign: "center", paddingBottom: 10 }}>
+          <div style={{ textAlign: "center", paddingBottom: 10 }} data-testid="bulletins-search">
             <Input
               placeholder="Search name"
               size="large"

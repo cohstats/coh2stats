@@ -251,7 +251,7 @@ export const MainHeader: React.FC = () => {
             <ThemeToggle />
           </Space>
         </div>
-        <div>
+        <div data-testid="main-header-menu">
           <Menu
             overflowedIndicator={<div style={{ fontSize: "x-large" }}>☰</div>}
             theme="dark"

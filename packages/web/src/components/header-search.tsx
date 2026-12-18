@@ -16,6 +16,7 @@ export const PlayerSearchInput: React.FC = () => {
 
   return (
     <Search
+      data-testid="header-search"
       placeholder="Players, Commanders, Bulletins"
       onSearch={onSearch}
       style={{ width: "100%", verticalAlign: "middle", paddingLeft: 15 }}

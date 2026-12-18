@@ -38,9 +38,12 @@ const MapSelectorComponent: React.FC<{
       }}
       style={{ width: 250 }}
       size="large"
+      data-testid="map-stats-map-select"
       options={mapNames.map((mapName) => ({
         value: mapName,
         label: getMapDisplayName(mapName),
+        "data-testid": "map-stats-map-option",
+        "data-value": mapName,
       }))}
     />
   );
@@ -91,6 +94,7 @@ const MapStatsDetails: React.FC<IProps> = ({ urlChanger, specificData }) => {
         buttonStyle="solid"
         onChange={onTypeRadioChange}
         size={"large"}
+        data-testid="map-stats-type-radio"
         style={{ ...{ paddingBottom: 10 }, ...style }}
       >
         <Radio.Button value="1v1">1 vs 1</Radio.Button>

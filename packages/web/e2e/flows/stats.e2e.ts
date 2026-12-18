@@ -12,4 +12,20 @@ test.describe("stats", () => {
     await statsPage.selectFrequency("daily");
     await statsPage.expectLoaded();
   });
+
+  test("change the Leaderboard type and Faction and the charts render", async ({ statsPage }) => {
+    await statsPage.goto({
+      frequency: "month",
+      timeStamp: previousMonthTimestamp(),
+      type: "4v4",
+      faction: "wermacht",
+    });
+    await statsPage.expectLoaded();
+
+    await statsPage.selectLeaderboardType("1v1");
+    await statsPage.expectLoaded();
+
+    await statsPage.selectFaction("soviet");
+    await statsPage.expectLoaded();
+  });
 });

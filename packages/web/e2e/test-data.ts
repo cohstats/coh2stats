@@ -19,3 +19,11 @@ export const knownPlayer = {
 export const previousMonthTimestamp = (now: Date = new Date()): number => {
   return Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - 1, 1) / 1000;
 };
+
+/**
+ * An Intel bulletin name fragment for the bulletins search. Bulletins are bundled static game data
+ * (src/coh/data/cu2021/bulletinData.json), not live data; it matches only a few bulletins.
+ */
+export const bulletinSearch = {
+  name: "Artillery Production",
+} as const;

@@ -54,7 +54,7 @@ export const CommanderDetails = ({ race, commanderID }: CommanderDetailsProps) =
 
   return (
     <>
-      <div style={divStyle}>
+      <div style={divStyle} data-testid="commander-details">
         <Row>
           <Col span={6} />
           <Col style={{ padding: "2vh" }} span={12} />
@@ -90,6 +90,7 @@ export const CommanderDetails = ({ race, commanderID }: CommanderDetailsProps) =
               {commanderData.abilities.map((item: CommanderAbility, index: number) => (
                 <Flex
                   key={`${item.name}-${index}`}
+                  data-testid="commander-details-ability"
                   gap="middle"
                   align="start"
                   style={{

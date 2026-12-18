@@ -54,6 +54,7 @@ const CustomStatsDetails: React.FC<IProps> = ({ urlChanger, specificData }) => {
         onChange={onTypeRadioChange}
         size={"large"}
         style={{ ...{ paddingBottom: 0 }, ...style }}
+        data-testid="stats-type-radio"
       >
         <Radio.Button value="general">General</Radio.Button>
         <Radio.Button value="1v1">1 vs 1</Radio.Button>
@@ -71,6 +72,7 @@ const CustomStatsDetails: React.FC<IProps> = ({ urlChanger, specificData }) => {
         buttonStyle="solid"
         onChange={onRaceRadioChange}
         size={"large"}
+        data-testid="stats-faction-radio"
         style={{ padding: 20, ...style }}
       >
         <Radio.Button value="wermacht">Wehrmacht</Radio.Button>

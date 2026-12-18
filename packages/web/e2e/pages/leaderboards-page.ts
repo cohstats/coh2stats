@@ -12,16 +12,39 @@ export type LeaderboardFaction = "wehrmacht" | "wgerman" | "soviet" | "usf" | "b
 /** Side values as used in the `race` URL parameter for Arranged team leaderboards. */
 export type LeaderboardSide = "axis" | "allies";
 
+/** Static labels the selects show for each value. */
+const leaderboardTypeLabels: Record<LeaderboardType, string> = {
+  "1v1": "1v1",
+  "2v2": "2v2",
+  "3v3": "3v3",
+  "4v4": "4v4",
+  team2: "Team of 2",
+  team3: "Team of 3",
+  team4: "Team of 4",
+};
+const factionLabels: Record<LeaderboardFaction | LeaderboardSide, string> = {
+  wehrmacht: "Wehrmacht",
+  wgerman: "OKW",
+  soviet: "Soviet",
+  usf: "USF",
+  british: "British",
+  axis: "Axis",
+  allies: "Allies",
+};
+
 export class LeaderboardsPage extends BasePage {
   readonly leaderboardTypeSelect: Locator;
   readonly factionSelect: Locator;
   readonly table: Locator;
+  /** Player name links in the table; each carries `data-steamid`. */
+  readonly playerLinks: Locator;
 
   constructor(page: Page) {
     super(page);
     this.leaderboardTypeSelect = page.getByTestId("leaderboards-type-select");
     this.factionSelect = page.getByTestId("leaderboards-faction-select");
     this.table = page.getByTestId("leaderboards-table");
+    this.playerLinks = this.table.getByTestId("leaderboards-player-link");
   }
 
   async goto(
@@ -44,6 +67,23 @@ export class LeaderboardsPage extends BasePage {
   async selectFaction(faction: LeaderboardFaction | LeaderboardSide) {
     await this.selectOption(this.factionSelect, "leaderboards-faction-option", faction);
     await expect(this.page).toHaveURL(new RegExp(`[?&]race=${faction}(&|$)`));
+  }
+
+  /** Opens the profile of the first player in the table and returns their steamid. */
+  async openFirstPlayer(): Promise<string> {
+    await this.expectTableRows(this.table);
+    const link = this.playerLinks.first();
+    const steamid = await link.getAttribute("data-steamid");
+    expect(steamid, "player link has no data-steamid").toMatch(/^\d+$/);
+    await link.click();
+    await expect(this.page).toHaveURL(new RegExp(`/players/${steamid}`));
+    return steamid!;
+  }
+
+  /** The selects show the given Leaderboard type and Faction / Side. */
+  async expectSelection(type: LeaderboardType, faction: LeaderboardFaction | LeaderboardSide) {
+    await expect(this.leaderboardTypeSelect).toContainText(leaderboardTypeLabels[type]);
+    await expect(this.factionSelect).toContainText(factionLabels[faction]);
   }
 
   async expectLoaded() {

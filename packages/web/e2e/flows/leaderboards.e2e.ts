@@ -1,4 +1,4 @@
-import { test } from "../fixtures";
+import { test, expect } from "../fixtures";
 
 test.describe("leaderboards", () => {
   test("switch Random team Leaderboard type and Faction", async ({ leaderboardsPage }) => {
@@ -25,5 +25,27 @@ test.describe("leaderboards", () => {
 
     await leaderboardsPage.selectFaction("axis");
     await leaderboardsPage.expectLoaded();
+  });
+
+  test("a deep link restores the selected Leaderboard type and Side", async ({
+    leaderboardsPage,
+  }) => {
+    await leaderboardsPage.goto({ type: "team3", faction: "allies" });
+    await leaderboardsPage.expectLoaded();
+    await leaderboardsPage.expectSelection("team3", "allies");
+  });
+
+  test("click a player in the leaderboard to open their profile", async ({
+    page,
+    leaderboardsPage,
+    playerPage,
+  }) => {
+    await leaderboardsPage.goto({ type: "1v1", faction: "british" });
+    await leaderboardsPage.expectLoaded();
+
+    const steamid = await leaderboardsPage.openFirstPlayer();
+
+    await expect(page).toHaveURL(new RegExp(`/players/${steamid}`));
+    await playerPage.expectLoaded();
   });
 });

@@ -228,6 +228,8 @@ const LeaderboardsContent = () => {
                     href={routes.playerCardWithId(convertSteamNameToID(playerInfo["name"]))}
                     rel="nofollow noindex"
                     prefetch={false}
+                    data-testid="leaderboards-player-link"
+                    data-steamid={convertSteamNameToID(playerInfo["name"])}
                   >
                     {playerInfo["alias"]}
                   </Link>

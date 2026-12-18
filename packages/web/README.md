@@ -74,11 +74,14 @@ cloud functions API, the Relic API). Nothing is mocked.
 Layout and conventions:
 
 - `e2e/smoke.e2e.ts` – one table of routes; every top-level route must load and pass `expectLoaded()`.
-- `e2e/flows/*.e2e.ts` – user journeys (player search → profile → match, leaderboards, stats).
+- `e2e/flows/*.e2e.ts` – user journeys (player search → profile → match, leaderboards, stats,
+  map stats, commanders, bulletins, main header navigation / search / theme, not-found page).
 - `e2e/pages/` – one page object per page (`goto()`, readonly locators, domain actions,
   `expectLoaded()`); `e2e/fixtures.ts` provides them to tests, plus an automatic error guard that
   fails a test on uncaught page errors, `console.error` (except the allowlist in `fixtures.ts`),
-  a visible error boundary / 404 page, or a document response with status >= 400.
+  a visible error boundary / 404 page, or a document response with status >= 400. A test that
+  checks the 404 page on purpose opts out of the 404 checks only, with
+  `test.use({ expectNotFound: true })`.
 - `e2e/test-data.ts` – shared test data (the known player's steamid). Match IDs are never
   hard-coded; tests reach matches by following links.
 - Elements used by tests carry `data-testid="<page-or-component>-<element>"` (kebab-case);
