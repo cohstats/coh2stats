@@ -253,7 +253,11 @@ export const MainHeader: React.FC = () => {
         </div>
         <div data-testid="main-header-menu">
           <Menu
-            overflowedIndicator={<div style={{ fontSize: "x-large" }}>☰</div>}
+            overflowedIndicator={
+              <div data-testid="main-header-menu-overflow" style={{ fontSize: "x-large" }}>
+                ☰
+              </div>
+            }
             theme="dark"
             mode="horizontal"
             selectedKeys={[currentPath]}

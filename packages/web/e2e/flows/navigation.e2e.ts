@@ -4,8 +4,8 @@ import type { MainMenuLink } from "../pages/main-header";
 import { knownPlayer } from "../test-data";
 
 /**
- * Main menu links and the page each one should land on. Entries after "Desktop App" collapse into
- * the overflow (☰) menu at the desktop viewport, so they are not listed.
+ * Main menu links and the page each one should land on. Which entries collapse into the overflow
+ * (☰) menu depends on viewport and fonts; `navigateTo` handles both cases.
  */
 const menuLinks: Array<{
   link: MainMenuLink;
