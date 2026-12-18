@@ -133,7 +133,7 @@ const LiveMatches: React.FC<LiveMatchesProps> = ({
           </Col>
         </Row>
         <Row justify="center" style={{ paddingTop: 10, minHeight: "1500px" }}>
-          <Col span={24}>
+          <Col span={24} data-testid="live-matches-table">
             <LiveMatchesTable
               changeRoute={changeRoute}
               currentLiveGamesData={firestoreData}

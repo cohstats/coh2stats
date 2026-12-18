@@ -133,7 +133,7 @@ const SingleMatch: React.FC = () => {
             Played on {formatMatchTime(matchData.completiontime, true)}
           </div>
         </div>
-        <div style={{ paddingTop: 10 }}>
+        <div style={{ paddingTop: 10 }} data-testid="match-details">
           <MatchDetails data={matchData || {}} />
         </div>
         <div style={{ textAlign: "right" }}>

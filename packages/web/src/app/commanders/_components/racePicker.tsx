@@ -34,7 +34,12 @@ export const RacePicker = () => {
         </div>
         <Row justify="center" style={{ padding: "20px" }}>
           <Col flex="none">
-            <Link href={routes.commanderList("wermacht")} prefetch={false}>
+            <Link
+              href={routes.commanderList("wermacht")}
+              prefetch={false}
+              data-testid="commanders-faction-link"
+              data-faction="wermacht"
+            >
               <div style={myCenterStyle}>
                 <Image
                   width={imageWidth}
@@ -47,7 +52,12 @@ export const RacePicker = () => {
             </Link>
           </Col>
           <Col flex="none">
-            <Link href={routes.commanderList("wgerman")} prefetch={false}>
+            <Link
+              href={routes.commanderList("wgerman")}
+              prefetch={false}
+              data-testid="commanders-faction-link"
+              data-faction="wgerman"
+            >
               <div style={myCenterStyle}>
                 <Image
                   width={imageWidth}
@@ -62,7 +72,12 @@ export const RacePicker = () => {
         </Row>
         <Row justify="center" style={{ padding: "20px" }}>
           <Col flex="none">
-            <Link href={routes.commanderList("soviet")} prefetch={false}>
+            <Link
+              href={routes.commanderList("soviet")}
+              prefetch={false}
+              data-testid="commanders-faction-link"
+              data-faction="soviet"
+            >
               <div style={myCenterStyle}>
                 <Image
                   width={imageWidth}
@@ -75,7 +90,12 @@ export const RacePicker = () => {
             </Link>
           </Col>
           <Col flex="none">
-            <Link href={routes.commanderList("british")} prefetch={false}>
+            <Link
+              href={routes.commanderList("british")}
+              prefetch={false}
+              data-testid="commanders-faction-link"
+              data-faction="british"
+            >
               <div style={myCenterStyle}>
                 <Image
                   width={imageWidth}
@@ -88,7 +108,12 @@ export const RacePicker = () => {
             </Link>
           </Col>
           <Col flex="none">
-            <Link href={routes.commanderList("usf")} prefetch={false}>
+            <Link
+              href={routes.commanderList("usf")}
+              prefetch={false}
+              data-testid="commanders-faction-link"
+              data-faction="usf"
+            >
               <div style={myCenterStyle}>
                 <Image
                   width={imageWidth}

@@ -21,6 +21,8 @@ const SearchUserCard = (userObject: userAPIObject, push: (path: string) => void)
   return (
     <div
       key={steamProfile?.["steamid"]}
+      data-testid="search-player-card"
+      data-steamid={steamProfile?.["steamid"]}
       className={`${styles.player} ${styles.resultBox}`}
       onClick={() => {
         onProfileClick(steamProfile?.["steamid"]);

@@ -15,7 +15,7 @@ export default function Error({
   reset: () => void;
 }) {
   return (
-    <Row justify="center" style={{ paddingTop: "10px" }}>
+    <Row justify="center" style={{ paddingTop: "10px" }} data-testid="error-boundary">
       <AlertBox
         type={"error"}
         message={"There was an error rendering the component."}

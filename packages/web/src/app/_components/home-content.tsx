@@ -265,7 +265,7 @@ export function HomeContent({ analyzedMatches, redditPosts, leaderboardData }: H
                 </Link>
               </Space>
 
-              <div style={{ marginTop: 10, marginBottom: 10 }}>
+              <div style={{ marginTop: 10, marginBottom: 10 }} data-testid="home-top-leaderboard">
                 <TopLeaderboard leaderboardData={leaderboardData} />
               </div>
             </div>

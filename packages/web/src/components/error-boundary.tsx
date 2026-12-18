@@ -34,7 +34,7 @@ class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoundarySta
     if (this.state.hasError) {
       // You can render any custom fallback UI
       return (
-        <Row justify="center" style={{ paddingTop: "10px" }}>
+        <Row justify="center" style={{ paddingTop: "10px" }} data-testid="error-boundary">
           <AlertBox
             type={"error"}
             message={"There was an error rendering the component."}

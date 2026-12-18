@@ -41,6 +41,7 @@ export const ThemeToggle: React.FC = () => {
         icon={isDark ? <SunOutlined /> : <MoonOutlined style={{ color: "#fff" }} />}
         onClick={toggleTheme}
         aria-label={tooltipText}
+        data-testid="theme-toggle"
       />
     </Tooltip>
   );

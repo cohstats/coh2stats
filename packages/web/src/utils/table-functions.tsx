@@ -345,7 +345,11 @@ export const ExpandedMatch: React.FC<{ record: any }> = ({ record }) => {
           >
             Open Full Details Modal
           </Button>
-          <Link href={routes.singleMatch(record.id)} target={"_blank"}>
+          <Link
+            href={routes.singleMatch(record.id)}
+            target={"_blank"}
+            data-testid="expanded-match-details-link"
+          >
             <Button
               size={"middle"}
               type="primary"

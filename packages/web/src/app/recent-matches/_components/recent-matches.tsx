@@ -27,6 +27,27 @@ type ColumnsType<T> = TableColumnsType<T>;
 
 const { Title } = Typography;
 
+/**
+ * Relative time ("x minutes ago") differs between the cached server render and the browser.
+ * Keep the server text during hydration (no warning), then re-render once so it shows the
+ * browser's current relative time instead of the cached age.
+ */
+const MatchTime: React.FC<{ completiontime: number }> = ({ completiontime }) => {
+  // null until mounted. Hydration keeps the server text in the DOM even though React already
+  // holds the client text, so the span is re-keyed after mount to replace the DOM node.
+  const [clientText, setClientText] = useState<string | null>(null);
+
+  useEffect(() => {
+    setClientText(formatMatchTime(completiontime));
+  }, [completiontime]);
+
+  return (
+    <span key={clientText === null ? "server" : "client"} suppressHydrationWarning>
+      {clientText ?? formatMatchTime(completiontime)}
+    </span>
+  );
+};
+
 interface RecentMatchesProps {
   initialMatchRecords: Array<Record<string, any>>;
   totalMatches: string;
@@ -53,7 +74,7 @@ const RecentMatches: React.FC<RecentMatchesProps> = ({ initialMatchRecords, tota
       key: "id",
       align: "center" as const,
       render: (_text: any, record: any) => {
-        return <>{formatMatchTime(record.completiontime)}</>;
+        return <MatchTime completiontime={record.completiontime} />;
       },
     },
     {
@@ -246,7 +267,7 @@ const RecentMatches: React.FC<RecentMatchesProps> = ({ initialMatchRecords, tota
 
   return (
     <Row justify="center" style={{ paddingTop: "10px", minHeight: "1500px" }}>
-      <Col xs={23} md={22} xxl={16}>
+      <Col xs={23} md={22} xxl={16} data-testid="recent-matches-table">
         <div style={{ textAlign: "center" }}>
           <Title>Most recent games</Title>
           <Title level={5}>Currently {totalMatches} games are stored in our database</Title>

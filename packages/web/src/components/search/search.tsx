@@ -239,7 +239,7 @@ const CustomSearch: React.FC = () => {
 
   return (
     <div style={{ textAlign: "center", maxWidth: 900, margin: "auto", paddingBottom: 20 }}>
-      <div style={{ padding: 20 }}>
+      <div style={{ padding: 20 }} data-testid="search-input">
         <Search
           placeholder="Steam name, steam id, commander, bulletin"
           value={searchValue}
@@ -262,7 +262,7 @@ const CustomSearch: React.FC = () => {
           <Divider orientation="horizontal" plain>
             Players
           </Divider>
-          <div>{searchData}</div>
+          <div data-testid="search-player-results">{searchData}</div>
           <Divider orientation="horizontal" plain>
             Commanders
           </Divider>

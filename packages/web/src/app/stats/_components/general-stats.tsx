@@ -21,6 +21,7 @@ const GeneralStats: React.FC<IProps> = ({ data }) => {
   const RegularStatsCards = (props: { title: React.ReactNode; children: React.ReactNode }) => {
     return (
       <Card
+        data-testid="stats-chart-card"
         title={props.title}
         styles={{
           body: isMobile

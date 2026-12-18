@@ -107,6 +107,7 @@ const UserProfile: React.FC = () => {
             onFinish={onFinish}
             onFinishFailed={(errorInfo: any) => console.log("Failed:", errorInfo)}
             autoComplete="off"
+            data-testid="user-profile-form"
           >
             {inputList.map((item) => (
               <Form.Item

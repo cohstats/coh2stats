@@ -37,7 +37,7 @@ export function DesktopAppContent({ downloadCount }: DesktopAppContentProps) {
   return (
     <>
       <Row justify="center">
-        <Col xs={23} xxl={17}>
+        <Col xs={23} xxl={17} data-testid="desktop-app-page">
           <Title level={1} style={{ textAlign: "center" }}>
             COH2 Game Stats Desktop App
           </Title>

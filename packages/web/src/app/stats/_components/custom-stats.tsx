@@ -289,12 +289,17 @@ const CustomStatsContent: React.FC = () => {
             onChange={onDatePickerTypeSelect}
             style={{ width: 150 }}
             size="large"
+            data-testid="stats-frequency-select"
             options={[
               { value: "daily", label: "Daily" },
               { value: "week", label: "Week" },
               { value: "month", label: "Month" },
               { value: "range", label: "Custom Range" },
-            ]}
+            ].map((option) => ({
+              ...option,
+              "data-testid": "stats-frequency-option",
+              "data-value": option.value,
+            }))}
           />
           {datePickerType !== "range" ? (
             <PickerWithType type={datePickerType} onChange={onDateSelect} />
@@ -322,11 +327,13 @@ const CustomStatsContent: React.FC = () => {
           </Radio.Group>
         </Space>
       </div>
-      {datePickerType === "range" ? (
-        <CustomStatsRangeDataProvider urlChanger={changeStatsRoute} />
-      ) : (
-        <CustomStatsGeneralDataProvider urlChanger={changeStatsRoute} />
-      )}
+      <div data-testid="stats-content">
+        {datePickerType === "range" ? (
+          <CustomStatsRangeDataProvider urlChanger={changeStatsRoute} />
+        ) : (
+          <CustomStatsGeneralDataProvider urlChanger={changeStatsRoute} />
+        )}
+      </div>
     </div>
   );
 };
