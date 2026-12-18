@@ -33,13 +33,19 @@ const { Title } = Typography;
  * browser's current relative time instead of the cached age.
  */
 const MatchTime: React.FC<{ completiontime: number }> = ({ completiontime }) => {
-  const [text, setText] = useState(() => formatMatchTime(completiontime));
+  // null until mounted. Hydration keeps the server text in the DOM even though React already
+  // holds the client text, so the span is re-keyed after mount to replace the DOM node.
+  const [clientText, setClientText] = useState<string | null>(null);
 
   useEffect(() => {
-    setText(formatMatchTime(completiontime));
+    setClientText(formatMatchTime(completiontime));
   }, [completiontime]);
 
-  return <span suppressHydrationWarning>{text}</span>;
+  return (
+    <span key={clientText === null ? "server" : "client"} suppressHydrationWarning>
+      {clientText ?? formatMatchTime(completiontime)}
+    </span>
+  );
 };
 
 interface RecentMatchesProps {
