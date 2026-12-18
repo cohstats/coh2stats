@@ -147,6 +147,13 @@ const routes: SmokeRoute[] = [
       return openDataPage;
     },
   },
+  {
+    route: "/userProfile",
+    open: async ({ userProfilePage }) => {
+      await userProfilePage.goto();
+      return userProfilePage;
+    },
+  },
 ];
 
 test.describe("smoke", () => {

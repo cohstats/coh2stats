@@ -16,6 +16,7 @@ import { PlayersPage } from "./pages/players-page";
 import { AboutPage } from "./pages/about-page";
 import { DesktopAppPage } from "./pages/desktop-app-page";
 import { OpenDataPage } from "./pages/open-data-page";
+import { UserProfilePage } from "./pages/user-profile-page";
 
 /**
  * `console.error` messages that are known, benign noise (analytics / third-party scripts).
@@ -47,6 +48,7 @@ const pageObjectFactories = {
   aboutPage: AboutPage,
   desktopAppPage: DesktopAppPage,
   openDataPage: OpenDataPage,
+  userProfilePage: UserProfilePage,
 };
 
 export type PageObjects = {
@@ -130,6 +132,7 @@ export const test = base.extend<Fixtures>({
   aboutPage: async ({ pages }, use) => use(pages.aboutPage),
   desktopAppPage: async ({ pages }, use) => use(pages.desktopAppPage),
   openDataPage: async ({ pages }, use) => use(pages.openDataPage),
+  userProfilePage: async ({ pages }, use) => use(pages.userProfilePage),
 });
 
 export { expect };
