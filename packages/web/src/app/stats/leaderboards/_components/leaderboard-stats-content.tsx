@@ -318,7 +318,7 @@ export const LeaderboardStatsContent = ({
 
   return (
     <>
-      <div style={{ maxWidth: 600, margin: "0 auto" }}>
+      <div style={{ maxWidth: 600, margin: "0 auto" }} data-testid="stats-leaderboards-tables">
         <Title level={2} style={{ textAlign: "center" }}>
           Amount of players in leaderboards
         </Title>

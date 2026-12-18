@@ -145,7 +145,7 @@ export const PlayerCardContent: React.FC<PlayerCardContentProps> = ({
   return (
     <div key={steamidParsed}>
       <Row justify="center" style={{ paddingTop: "10px" }}>
-        <Col xs={23} md={22} xxl={15}>
+        <Col xs={23} md={22} xxl={15} data-testid="player-card-header">
           <div style={{ float: "left" }}>
             <a href={steamProfile?.profileurl || ""} target={"_blank"} rel="noreferrer">
               <Avatar
@@ -274,7 +274,13 @@ export const PlayerCardContent: React.FC<PlayerCardContentProps> = ({
         </Col>
       </Row>
       <Row justify="center">
-        <Col xs={24} md={22} xxl={15} style={{ minHeight: "1500px" }}>
+        <Col
+          xs={24}
+          md={22}
+          xxl={15}
+          style={{ minHeight: "1500px" }}
+          data-testid="player-card-tabs"
+        >
           <Tabs
             items={playerTabItems}
             activeKey={tabView}

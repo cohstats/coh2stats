@@ -16,6 +16,8 @@ const customJestConfig = {
     "^@/(.*)$": "<rootDir>/src/$1",
   },
   testMatch: ["**/__tests__/**/*.[jt]s?(x)", "**/?(*.)+(spec|test).[jt]s?(x)"],
+  // Playwright e2e specs (e2e/**/*.e2e.ts) run with `yarn e2e`, never with Jest.
+  testPathIgnorePatterns: ["/node_modules/", "<rootDir>/e2e/"],
   collectCoverageFrom: [
     "src/**/*.{js,jsx,ts,tsx}",
     "!src/**/*.d.ts",

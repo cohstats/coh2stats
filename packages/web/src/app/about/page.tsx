@@ -8,7 +8,10 @@ const { Title, Link, Text, Paragraph } = Typography;
 
 export default function About() {
   return (
-    <div style={{ textAlign: "center", maxWidth: 900, margin: "0 auto" }}>
+    <div
+      style={{ textAlign: "center", maxWidth: 900, margin: "0 auto" }}
+      data-testid="about-page"
+    >
       <Title level={2} style={{ paddingTop: 15 }} id={"crawler"}>
         Input Data and Crawler process
       </Title>

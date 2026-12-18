@@ -8,6 +8,12 @@
 # testing
 /coverage
 
+# playwright e2e
+/playwright-report/
+/test-results/
+/blob-report/
+/playwright/.cache/
+
 # production
 /build
 

@@ -168,6 +168,7 @@ const MapStatsDetails: React.FC<IProps> = ({ urlChanger, specificData }) => {
       <Row justify={"center"} style={{ paddingTop: 10 }}>
         <Space size={"large"} wrap style={{ display: "flex", justifyContent: "center" }}>
           <Card
+            data-testid="map-stats-chart-card"
             title={`Win rate Axis vs Allies - diff ${type}`}
             styles={{
               body: isMobile
@@ -178,6 +179,7 @@ const MapStatsDetails: React.FC<IProps> = ({ urlChanger, specificData }) => {
             <MapsWinRateChart data={data} />
           </Card>
           <Card
+            data-testid="map-stats-chart-card"
             title={`Games Analyzed ${type}`}
             styles={{
               body: isMobile

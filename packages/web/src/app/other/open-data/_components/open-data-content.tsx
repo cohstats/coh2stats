@@ -24,7 +24,10 @@ export function OpenDataContent() {
   return (
     <Row justify="center" style={{ padding: "10px" }}>
       <Col xs={24} xxl={17}>
-        <div style={{ maxWidth: 900, paddingTop: 15, margin: "0 auto" }}>
+        <div
+          style={{ maxWidth: 900, paddingTop: 15, margin: "0 auto" }}
+          data-testid="open-data-page"
+        >
           <Title level={2} style={{ textAlign: "center" }}>
             COH2 Stats - Open Data
           </Title>

@@ -6,3 +6,8 @@ scripts/
 .webpack/
 .resources/
 out/
+
+# Playwright e2e output
+packages/web/playwright-report/
+packages/web/test-results/
+packages/web/blob-report/

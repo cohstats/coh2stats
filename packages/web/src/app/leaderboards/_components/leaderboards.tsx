@@ -131,8 +131,11 @@ const LeaderboardsContent = () => {
   // Use different opacity for light vs dark theme to keep the image visible
   const bgOpacity = currentTheme === "dark" ? 0.15 : 0.8;
 
+  // Arranged team leaderboards are per Side (axis / allies), which have no general icon
+  const isSide = race === "axis" || race === "allies";
+
   const divStyle = {
-    backgroundImage: `url(${getGeneralIconPath(race)})`,
+    backgroundImage: isSide ? undefined : `url(${getGeneralIconPath(race)})`,
     backgroundRepeat: "no-repeat",
     backgroundSize: "350px",
     backgroundPosition: "left top 200px",
@@ -431,6 +434,7 @@ const LeaderboardsContent = () => {
                 }}
                 style={{ width: 120 }}
                 size="large"
+                data-testid="leaderboards-type-select"
                 options={[
                   { value: "1v1", label: "1v1" },
                   { value: "2v2", label: "2v2" },
@@ -439,7 +443,11 @@ const LeaderboardsContent = () => {
                   { value: "team2", label: "Team of 2" },
                   { value: "team3", label: "Team of 3" },
                   { value: "team4", label: "Team of 4" },
-                ]}
+                ].map((option) => ({
+                  ...option,
+                  "data-testid": "leaderboards-type-option",
+                  "data-value": option.value,
+                }))}
               />
               <Select
                 value={selectedRace}
@@ -453,20 +461,24 @@ const LeaderboardsContent = () => {
                 }}
                 style={{ width: 130 }}
                 size="large"
-                options={
-                  !isTeamGame(selectedType)
-                    ? [
-                        { value: "wehrmacht", label: "Wehrmacht" },
-                        { value: "wgerman", label: "OKW" },
-                        { value: "soviet", label: "Soviet" },
-                        { value: "usf", label: "USF" },
-                        { value: "british", label: "British" },
-                      ]
-                    : [
-                        { value: "axis", label: "Axis" },
-                        { value: "allies", label: "Allies" },
-                      ]
-                }
+                data-testid="leaderboards-faction-select"
+                options={(!isTeamGame(selectedType)
+                  ? [
+                      { value: "wehrmacht", label: "Wehrmacht" },
+                      { value: "wgerman", label: "OKW" },
+                      { value: "soviet", label: "Soviet" },
+                      { value: "usf", label: "USF" },
+                      { value: "british", label: "British" },
+                    ]
+                  : [
+                      { value: "axis", label: "Axis" },
+                      { value: "allies", label: "Allies" },
+                    ]
+                ).map((option) => ({
+                  ...option,
+                  "data-testid": "leaderboards-faction-option",
+                  "data-value": option.value,
+                }))}
               />
               <div>
                 in compare with{" "}
@@ -499,7 +511,7 @@ const LeaderboardsContent = () => {
           </Col>
         </Row>
         <Row justify="center" style={{ padding: "10px", minHeight: "2500px" }}>
-          <Col xs={24} xxl={17}>
+          <Col xs={24} xxl={17} data-testid="leaderboards-table">
             <div style={{ fontSize: "large", paddingBottom: 15, paddingTop: 15 }}>
               <div style={{ float: "left" }}>
                 {generateIconsForTitle(selectedRace, selectedType)}{" "}

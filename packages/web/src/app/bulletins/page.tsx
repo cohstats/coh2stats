@@ -161,7 +161,7 @@ function BulletinListContent() {
   return (
     <div>
       <Row justify="center" style={{ padding: "10px" }}>
-        <Col xs={22} xxl={14}>
+        <Col xs={22} xxl={14} data-testid="bulletins-table">
           <div style={{ textAlign: "center", paddingBottom: 10, fontSize: "larger" }}>
             <Tip
               text={

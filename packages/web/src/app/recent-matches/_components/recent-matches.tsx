@@ -53,7 +53,8 @@ const RecentMatches: React.FC<RecentMatchesProps> = ({ initialMatchRecords, tota
       key: "id",
       align: "center" as const,
       render: (_text: any, record: any) => {
-        return <>{formatMatchTime(record.completiontime)}</>;
+        // Relative time ("x minutes ago") differs between the ISR render and the browser
+        return <span suppressHydrationWarning>{formatMatchTime(record.completiontime)}</span>;
       },
     },
     {
@@ -246,7 +247,7 @@ const RecentMatches: React.FC<RecentMatchesProps> = ({ initialMatchRecords, tota
 
   return (
     <Row justify="center" style={{ paddingTop: "10px", minHeight: "1500px" }}>
-      <Col xs={23} md={22} xxl={16}>
+      <Col xs={23} md={22} xxl={16} data-testid="recent-matches-table">
         <div style={{ textAlign: "center" }}>
           <Title>Most recent games</Title>
           <Title level={5}>Currently {totalMatches} games are stored in our database</Title>

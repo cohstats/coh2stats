@@ -71,6 +71,8 @@ export const CommandersList = ({ race }: CommandersListProps) => {
               <Link
                 key={item.serverID}
                 href={routes.commanderByID(race, item.serverID)}
+                data-testid="commanders-list-item"
+                data-commander-id={item.serverID}
                 style={{ textDecoration: "none", color: "inherit" }}
                 prefetch={false}
               >

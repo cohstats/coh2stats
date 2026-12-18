@@ -50,7 +50,7 @@ const PlayerStats: React.FC<PlayerStatsProps> = ({ initialData }) => {
   }
 
   return (
-    <>
+    <div data-testid="players-stats">
       <div>
         <Row justify={"center"}>
           <Col span={16} xs={24}>
@@ -110,7 +110,7 @@ const PlayerStats: React.FC<PlayerStatsProps> = ({ initialData }) => {
         </Row>
       </div>
       <GeoWorldMap data={convertedGeoData} />
-    </>
+    </div>
   );
 };
 
